@@ -1,18 +1,19 @@
 Summary:	Exfoliation Nagios theme
 Name:		nagios-theme-exfoliation
-Version:	4.5.11
+Version:	4.5.15
 Release:	1
 License:	GPL v2+
 Group:		Applications/WWW
 # https://www.nagios.org/downloads/nagios-core/thanks/?product_download=nagioscore-source
 Source0:	https://assets.nagios.com/downloads/nagioscore/releases/nagios-%{version}.tar.gz
-# Source0-md5:	3efce6c0863f349857e6edb2cd27ff40
+# Source0-md5:	de76d5f1cd337a733faf335c09fc9319
 Patch0:		system-jquery.patch
 Patch1:		remove-information-leak.patch
 URL:		http://lancet.mit.edu/mwall/projects/nagios/exfoliation.html
 BuildRequires:	sed >= 4.0
 Requires:	jquery >= 3.7.1
-Requires:	nagios-cgi >= 3.4.1-0.8
+# index.php leaves setting the NagFormId cookie to cmd.cgi
+Requires:	nagios-cgi >= 4.5.12
 Requires:	webserver(php)
 Provides:	nagios-theme
 Obsoletes:	nagios-theme
